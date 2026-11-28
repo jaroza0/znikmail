@@ -1621,7 +1621,7 @@
             </svg>
           </div>
           <h3>Prawdziwe maile w czasie rzeczywistym</h3>
-          <p>ZnikMail działa przez dedykowane proxy Vercel i API Maildrop.cc GraphQL, więc odbierasz prawdziwe wiadomości ze sklepów, portali i aplikacji w kilka sekund.</p>
+          <p>ZnikMail działa przez dedykowane proxy Vercel i API znikmail.pl GraphQL, więc odbierasz prawdziwe wiadomości ze sklepów, portali i aplikacji w kilka sekund.</p>
         </article>
 
         <article class="benefit-card">
@@ -1658,13 +1658,13 @@
               </svg>
             </button>
             <div class="faq-content">
-              Po otwarciu strony ZnikMail automatycznie generuje aktywny adres <span class="code-tag">@maildrop.cc</span> i sprawdza nowe wiadomości co 6 sekund. Możesz od razu użyć tego adresu do rejestracji w serwisach, pobierania darmowych materiałów lub odbierania kodów jednorazowych.
+              Po otwarciu strony ZnikMail automatycznie generuje aktywny adres <span class="code-tag">@znikmail.pl</span> i sprawdza nowe wiadomości co 6 sekund. Możesz od razu użyć tego adresu do rejestracji w serwisach, pobierania darmowych materiałów lub odbierania kodów jednorazowych.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Czy mogę ustawić własny login przed @maildrop.cc?</span>
+              <span>Czy mogę ustawić własny login przed @znikmail.pl?</span>
               <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
@@ -1707,7 +1707,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>&copy; <span id="currentYear"></span> <strong>ZnikMail</strong> — Szybka i bezpieczna poczta jednorazowa.</div>
-      <div>Połączenie na żywo przez Vercel Proxy + Maildrop.cc GraphQL API.</div>
+      <div>Połączenie na żywo przez Vercel Proxy + znikmail.pl GraphQL API.</div>
     </div>
   </footer>
 
@@ -1774,7 +1774,7 @@
   <!-- ==================== KONTENER POWIADOMIEŃ TOAST ==================== -->
   <div id="toastContainer" class="toast-container"></div>
 
-  <!-- ==================== LOGIKA APLIKACJI (MAILDROP.CC GRAPHQL CLIENT) ==================== -->
+  <!-- ==================== LOGIKA APLIKACJI (znikmail.pl GRAPHQL CLIENT) ==================== -->
   <script>
     (function () {
       'use strict';
@@ -1787,7 +1787,7 @@
       const REFRESH_INTERVAL_SEC = 6;
 
       // ==========================================
-      // 1. KLASA KLIENTA API MAILDROP.CC (GRAPHQL)
+      // 1. KLASA KLIENTA API znikmail.pl (GRAPHQL)
       // ==========================================
       class MaildropClient {
         constructor(endpoint) {
@@ -2146,7 +2146,7 @@
 
         if (isLive) {
           dom.statusPill.className = 'status-pill';
-          dom.statusPillText.innerHTML = `Tryb Na Żywo (Maildrop.cc) • Odświeżanie za <strong class="mono">${state.refreshCountdown}</strong>s`;
+          dom.statusPillText.innerHTML = `Tryb Na Żywo (znikmail.pl) • Odświeżanie za <strong class="mono">${state.refreshCountdown}</strong>s`;
         } else {
           dom.statusPill.className = 'status-pill is-demo';
           dom.statusPillText.textContent = 'Tryb Demo (Symulacja offline) • Kliknij „Wyślij testowy e-mail”';
@@ -2177,7 +2177,7 @@
         state.mode = 'live';
         setNetworkError('');
         updateStatusUI();
-        setBusy(true, 'Łączenie z Maildrop.cc...');
+        setBusy(true, 'Łączenie z znikmail.pl...');
 
         try {
           const urlLogin = getUrlLoginParam();
